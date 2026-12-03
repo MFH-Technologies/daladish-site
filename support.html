@@ -122,15 +122,21 @@ th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--li
 th { font-weight: 700; background: var(--sunk); color: var(--text); }
 tr:last-child td { border-bottom: 0; }
 .facts { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-details { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); transition: border-color .15s; }
-details[open] { border-color: color-mix(in srgb, var(--text) 26%, transparent); }
-summary { cursor: pointer; list-style: none; min-height: 44px; padding: 18px 56px 18px 22px; font-weight: 700; font-size: 1.0625rem; position: relative; }
+/* questions: a quiet list on hairlines, the plus turns into a minus (same as the home page) */
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; padding: 20px 0; font-weight: 700; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.3; letter-spacing: -0.01em; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-weight: 500; font-size: 1.4rem; color: var(--chilli); }
-details[open] summary::after { content: "\2212"; }
-details > div { padding: 0 22px 20px; display: grid; gap: 10px; color: var(--text); }
+summary:focus-visible { outline: 2px solid var(--chilli); outline-offset: 4px; border-radius: 4px; }
+.pm { position: relative; flex: none; width: 14px; height: 14px; color: var(--chilli); }
+.pm::before, .pm::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: currentColor; }
+.pm::after { transform: rotate(90deg); transition: transform 280ms var(--ease); }
+details[open] .pm::after { transform: rotate(0deg); }
+details > div { padding: 0 clamp(0px, 4vw, 40px) 24px 0; display: grid; gap: 10px; color: var(--text); }
 details > div p { color: var(--muted); }
-.faq { display: grid; gap: 10px; }
+@media (prefers-reduced-motion: no-preference) { details[open] > div { animation: qa-in 280ms var(--ease) both; } }
+@keyframes qa-in { from { opacity: 0; transform: translateY(-6px); } }
+.prose .faq { display: grid; gap: 0; }
 
 /* footer: near-black on every page */
 .site-foot { background: #17130F; color: #CFC6BA; padding-block: 44px 52px; font-size: var(--step--1); border-top: 1px solid rgba(245, 239, 228, .08); }
@@ -147,7 +153,7 @@ details > div p { color: var(--muted); }
 .page-head .help-card p { color: var(--tint-ink); font-size: var(--step-0); }
 .help-card .addr { color: var(--text); }
 .help-card .copyline { color: var(--text); }
-.faq h2 { font-size: var(--step-2); margin: 8px 0 6px; }
+.faq h2 { font-size: var(--step-2); margin: 8px 0 18px; }
 </style>
 </head>
 <body>
@@ -157,23 +163,23 @@ details > div p { color: var(--muted); }
 
 <section class="prose"><div class="wrap"><div class="read faq">
 <h2>FAQs</h2>
-<details><summary>Is DalaDish free?</summary><div><p>Yes. No paywall and nothing to buy in the app.</p></div></details>
+<details><summary>Is DalaDish free?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes. No paywall and nothing to buy in the app.</p></div></details>
 
-<details><summary>How do I sign in?</summary><div><p>With Apple, with Google, or with your email address and password. Apple or Google is the quickest: tap <b>Continue with Apple</b> or <b>Continue with Google</b>, and the first time it creates your account. With your email, tap <b>Create an account</b>, and we email you a code once to confirm the address. Forgot your password? Tap <b>Forgot password</b> and we email you a code so you can choose a new one. To open DalaDish with Face ID or your fingerprint, switch it on in Me.</p></div></details>
+<details><summary>How do I sign in?<span class="pm" aria-hidden="true"></span></summary><div><p>With Apple, with Google, or with your email address and password. Apple or Google is the quickest: tap <b>Continue with Apple</b> or <b>Continue with Google</b>, and the first time it creates your account. With your email, tap <b>Create an account</b>, and we email you a code once to confirm the address. Forgot your password? Tap <b>Forgot password</b> and we email you a code so you can choose a new one. To open DalaDish with Face ID or your fingerprint, switch it on in Me.</p></div></details>
 
-<details><summary>The email with my code hasn't arrived</summary><div><p>Check your spam or promotions folder for an email from DalaDish. Then tap <b>Send a new code</b> and use the code in the newest email.</p></div></details>
+<details><summary>The email with my code hasn't arrived<span class="pm" aria-hidden="true"></span></summary><div><p>Check your spam or promotions folder for an email from DalaDish. Then tap <b>Send a new code</b> and use the code in the newest email.</p></div></details>
 
-<details><summary>How do we plan together as a family?</summary><div><p>In <b>Me</b>, tap <b>Make a family code</b> and give it to the other adult. They tap <b>I have a family code</b>, create their own account and type the code, and you tap <b>Let them in</b>. You then share one plan and one shopping list.</p></div></details>
+<details><summary>How do we plan together as a family?<span class="pm" aria-hidden="true"></span></summary><div><p>In <b>Me</b>, tap <b>Make a family code</b> and give it to the other adult. They tap <b>I have a family code</b>, create their own account and type the code, and you tap <b>Let them in</b>. You then share one plan and one shopping list.</p></div></details>
 
-<details><summary>Where do the prices come from?</summary><div><p>From the supermarket's public website, with the store and the date we read them. Prices change, so the till price applies. DalaDish is independent and not linked to any supermarket.</p></div></details>
+<details><summary>Where do the prices come from?<span class="pm" aria-hidden="true"></span></summary><div><p>From the supermarket's public website, with the store and the date we read them. Prices change, so the till price applies. DalaDish is independent and not linked to any supermarket.</p></div></details>
 
-<details><summary>Allergies, halaal, kosher and no pork</summary><div><p>Choose from 12 common allergens and any foods you don't eat, and pick halaal, kosher or no pork under <b>Diet</b>. DalaDish leaves out what doesn't fit. Because this is health or religious information, we ask your consent before keeping it. We don't certify food, so always check the label.</p></div></details>
+<details><summary>Allergies, halaal, kosher and no pork<span class="pm" aria-hidden="true"></span></summary><div><p>Choose from 12 common allergens and any foods you don't eat, and pick halaal, kosher or no pork under <b>Diet</b>. DalaDish leaves out what doesn't fit. Because this is health or religious information, we ask your consent before keeping it. We don't certify food, so always check the label.</p></div></details>
 
-<details><summary>Diabetes, high blood pressure and pregnancy</summary><div><p>Under <b>Health needs</b> in setup, or later in <b>Me</b>, choose less sugar and steady carbs, less salt, less saturated fat, or expecting a baby. Every meal then keeps to a limit per adult plate, often with a smaller starch portion and veg on the side, and every recipe shows its carbs, sugar, fibre and salt. It's a guide, not medical advice: your doctor or dietitian knows best.</p></div></details>
+<details><summary>Diabetes, high blood pressure and pregnancy<span class="pm" aria-hidden="true"></span></summary><div><p>Under <b>Health needs</b> in setup, or later in <b>Me</b>, choose less sugar and steady carbs, less salt, less saturated fat, or expecting a baby. Every meal then keeps to a limit per adult plate, often with a smaller starch portion and veg on the side, and every recipe shows its carbs, sugar, fibre and salt. It's a guide, not medical advice: your doctor or dietitian knows best.</p></div></details>
 
-<details><summary>What happens to my information?</summary><div><p>We use it to plan your meals and your list, and it's stored in the European Union. If you say yes, we also count how you use the app, with a random code instead of your name, and include your household in anonymous trend reports that we may sell. Both are off unless you switch them on. You can change what we keep in <b>Me</b>, then <b>Your privacy choices</b>. The detail is in our <a href="privacy.html">Privacy Policy</a>.</p></div></details>
+<details><summary>What happens to my information?<span class="pm" aria-hidden="true"></span></summary><div><p>We use it to plan your meals and your list, and it's stored in the European Union. If you say yes, we also count how you use the app, with a random code instead of your name, and include your household in anonymous trend reports that we may sell. Both are off unless you switch them on. You can change what we keep in <b>Me</b>, then <b>Your privacy choices</b>. The detail is in our <a href="privacy.html">Privacy Policy</a>.</p></div></details>
 
-<details><summary>How do I delete my account?</summary><div><p>In the app, tap <b>Me</b>, then <b>Delete my account</b>. Or follow the steps on <a href="delete-account.html">Delete your DalaDish account</a>.</p></div></details>
+<details><summary>How do I delete my account?<span class="pm" aria-hidden="true"></span></summary><div><p>In the app, tap <b>Me</b>, then <b>Delete my account</b>. Or follow the steps on <a href="delete-account.html">Delete your DalaDish account</a>.</p></div></details>
 </div></div></section>
 
 </main><footer class="site-foot"><div class="wrap"><nav class="foot-links" aria-label="All pages"><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="paia.html">PAIA manual</a><a href="delete-account.html">Delete account</a></nav><p class="legal-line">DalaDish is a product of MFH Technologies (Pty) Ltd · Reg. No. 2026/583234/07 · 874 Odell Street, Wingate Park, Gauteng 0181 · <a href="tel:+27670157701">+27 67 015 7701</a> · Director: SJ Pieterse · Information Officer registration 2026-069384</p></div></footer><script>
